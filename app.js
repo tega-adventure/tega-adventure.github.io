@@ -1,4 +1,4 @@
-import {analyzeVisual,renderVisual,renderResolvedVisual} from './visual-model.js?v=14';
+import {analyzeVisual,renderVisual,renderResolvedVisual} from './visual-model.js?v=15';
 const app=document.querySelector('#app'), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const avatars={frog:'🐸',fox:'🦊',rabbit:'🐰',owl:'🦉',panda:'🐼',cat:'🐱'};
 let auth=(()=>{try{const x=JSON.parse(sessionStorage.getItem('tega.session')||'null');return x&&typeof x.token==='string'&&/^[a-f0-9]{64}$/.test(x.token)&&['ADMIN','TEACHER','STUDENT'].includes(x.user?.role)?x:null;}catch{return null;}})(),world=null,page='home',role='STUDENT',demo=false,quiz=null,result=null,room=null,poll=null,draft=[];
